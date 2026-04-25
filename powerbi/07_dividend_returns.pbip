@@ -1,0 +1,9 @@
+{
+    "version": "1.0",
+    "datasetReference": {
+        "byPath": "../07_dividend_returns.Dataset"
+    },
+    "reportReference": {
+        "byPath": "../07_dividend_returns.Report"
+    }
+}

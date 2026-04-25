@@ -1,0 +1,6 @@
+{
+    "$schema": "https://developer.microsoft.com/en-us/json-schemas/fabric/item/report/page/1.0.0/schema.json",
+    "name": "8c31d98e-c066-46a5-8a0a-f920001d6b30",
+    "displayName": "Health Leaderboard",
+    "displayOption": 1
+}

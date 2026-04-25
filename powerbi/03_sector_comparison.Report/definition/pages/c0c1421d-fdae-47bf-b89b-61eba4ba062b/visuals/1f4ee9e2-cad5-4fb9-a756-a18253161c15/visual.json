@@ -1,0 +1,25 @@
+{
+    "$schema": "https://developer.microsoft.com/en-us/json-schemas/fabric/item/report/visual/1.0.0/schema.json",
+    "name": "1f4ee9e2-cad5-4fb9-a756-a18253161c15",
+    "visualType": "barChart",
+    "query": {
+        "projections": {
+            "Values": []
+        }
+    },
+    "objects": {
+        "general": [
+            {
+                "properties": {
+                    "title": {
+                        "expr": {
+                            "Literal": {
+                                "Value": "'Revenue by Sector'"
+                            }
+                        }
+                    }
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,9 @@
+{
+    "version": "1.0",
+    "datasetReference": {
+        "byPath": "../04_health_scorecard.Dataset"
+    },
+    "reportReference": {
+        "byPath": "../04_health_scorecard.Report"
+    }
+}

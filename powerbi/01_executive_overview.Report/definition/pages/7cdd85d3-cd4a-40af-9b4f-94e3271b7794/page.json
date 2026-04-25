@@ -1,0 +1,6 @@
+{
+    "$schema": "https://developer.microsoft.com/en-us/json-schemas/fabric/item/report/page/1.0.0/schema.json",
+    "name": "7cdd85d3-cd4a-40af-9b4f-94e3271b7794",
+    "displayName": "Sector Performance",
+    "displayOption": 1
+}

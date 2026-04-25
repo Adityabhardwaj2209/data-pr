@@ -1,0 +1,29 @@
+{
+    "$schema": "https://developer.microsoft.com/en-us/json-schemas/fabric/item/report/visual/1.0.0/schema.json",
+    "name": "b868c047-4ecf-4275-803a-a6c05658986b",
+    "visualType": "card",
+    "query": {
+        "projections": {
+            "Values": [
+                {
+                    "queryRef": "_Measures.Excellent Health Count"
+                }
+            ]
+        }
+    },
+    "objects": {
+        "general": [
+            {
+                "properties": {
+                    "title": {
+                        "expr": {
+                            "Literal": {
+                                "Value": "'Excellent Health'"
+                            }
+                        }
+                    }
+                }
+            }
+        ]
+    }
+}

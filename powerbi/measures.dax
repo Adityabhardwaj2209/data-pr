@@ -1,0 +1,66 @@
+// --- GENERAL MEASURES ---
+
+Total Companies = COUNT(dim_company[symbol])
+
+Avg ROE (All) = AVERAGE(fact_profit_loss[roe_pct_3y])
+
+Excellent Health Count = COUNTROWS(FILTER(fact_ml_scores, fact_ml_scores[score] >= 85))
+
+Weak/Poor Health Count = COUNTROWS(FILTER(fact_ml_scores, fact_ml_scores[score] < 50))
+
+ROE Last Year = 
+VAR LatestYear = MAX(dim_year[year_id])
+RETURN 
+CALCULATE(AVERAGE(fact_profit_loss[roe_pct]), dim_year[year_id] = LatestYear)
+
+3Y Sales CAGR = AVERAGE(fact_analysis[sales_cagr_3y])
+
+Total Sales = SUM(fact_profit_loss[sales])
+
+Total Net Profit = SUM(fact_profit_loss[net_profit])
+
+Avg OPM% = AVERAGE(fact_profit_loss[opm_pct])
+
+Avg Debt to Equity = AVERAGE(fact_balance_sheet[debt_to_equity])
+
+// --- GROWTH MEASURES ---
+
+YoY Revenue Growth % = 
+VAR CurrentSales = [Total Sales]
+VAR PreviousSales = CALCULATE([Total Sales], DATEADD(dim_year[date_field], -1, YEAR)) 
+RETURN DIVIDE(CurrentSales - PreviousSales, PreviousSales)
+
+YoY Profit Growth % = 
+VAR CurrentProfit = [Total Net Profit]
+VAR PreviousProfit = CALCULATE([Total Net Profit], DATEADD(dim_year[date_field], -1, YEAR))
+RETURN DIVIDE(CurrentProfit - PreviousProfit, PreviousProfit)
+
+// --- CASH FLOW MEASURES ---
+
+Free Cash Flow = SUM(fact_cash_flow[operating_activity]) + SUM(fact_cash_flow[investing_activity])
+
+Cash Conversion Ratio = DIVIDE(SUM(fact_cash_flow[operating_activity]), SUM(fact_profit_loss[net_profit]))
+
+// --- SHAREHOLDER RETURNS ---
+
+Avg Dividend Payout 5Y = 
+CALCULATE(
+    AVERAGE(fact_analysis[dividend_payout_pct]), 
+    DATESINPERIOD(dim_year[date_field], MAX(dim_year[date_field]), -5, YEAR)
+)
+
+Consistent Dividend Flag = 
+IF(
+    COUNTROWS(FILTER(
+        CALCULATETABLE(fact_analysis, DATESINPERIOD(dim_year[date_field], MAX(dim_year[date_field]), -5, YEAR)),
+        fact_analysis[dividend_payout_pct] > 0
+    )) >= 5,
+    1, 0
+)
+
+// --- HEALTH SCORECARD ---
+
+Score Trend = 
+VAR CurrentScore = MAX(fact_ml_scores[overall_score])
+VAR PreviousScore = CALCULATE(MAX(fact_ml_scores[overall_score]), DATEADD(dim_year[date_field], -1, YEAR))
+RETURN CurrentScore - PreviousScore

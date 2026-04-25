@@ -1,0 +1,25 @@
+{
+    "$schema": "https://developer.microsoft.com/en-us/json-schemas/fabric/item/report/visual/1.0.0/schema.json",
+    "name": "3b993300-f374-4f66-b235-89545881c893",
+    "visualType": "donutChart",
+    "query": {
+        "projections": {
+            "Values": []
+        }
+    },
+    "objects": {
+        "general": [
+            {
+                "properties": {
+                    "title": {
+                        "expr": {
+                            "Literal": {
+                                "Value": "'Sector Distribution'"
+                            }
+                        }
+                    }
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,6 @@
+{
+    "$schema": "https://developer.microsoft.com/en-us/json-schemas/fabric/item/report/page/1.0.0/schema.json",
+    "name": "3800680c-c053-4e0d-9d94-3ef7d3e74687",
+    "displayName": "Dividend Analysis",
+    "displayOption": 1
+}

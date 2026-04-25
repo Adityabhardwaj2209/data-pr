@@ -1,0 +1,29 @@
+{
+    "$schema": "https://developer.microsoft.com/en-us/json-schemas/fabric/item/report/visual/1.0.0/schema.json",
+    "name": "5a948b4b-a40e-4f76-b487-2627a17fb427",
+    "visualType": "card",
+    "query": {
+        "projections": {
+            "Values": [
+                {
+                    "queryRef": "_Measures.Total Companies"
+                }
+            ]
+        }
+    },
+    "objects": {
+        "general": [
+            {
+                "properties": {
+                    "title": {
+                        "expr": {
+                            "Literal": {
+                                "Value": "'Total Companies'"
+                            }
+                        }
+                    }
+                }
+            }
+        ]
+    }
+}

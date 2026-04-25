@@ -1,0 +1,6 @@
+{
+    "version": "1.0",
+    "datasetReference": {
+        "byPath": "../../05_growth_analytics.Dataset"
+    }
+}

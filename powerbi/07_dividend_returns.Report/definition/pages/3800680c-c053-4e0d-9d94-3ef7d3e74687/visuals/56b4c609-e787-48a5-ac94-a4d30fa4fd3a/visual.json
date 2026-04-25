@@ -1,0 +1,25 @@
+{
+    "$schema": "https://developer.microsoft.com/en-us/json-schemas/fabric/item/report/visual/1.0.0/schema.json",
+    "name": "56b4c609-e787-48a5-ac94-a4d30fa4fd3a",
+    "visualType": "barChart",
+    "query": {
+        "projections": {
+            "Values": []
+        }
+    },
+    "objects": {
+        "general": [
+            {
+                "properties": {
+                    "title": {
+                        "expr": {
+                            "Literal": {
+                                "Value": "'Dividend Payout %'"
+                            }
+                        }
+                    }
+                }
+            }
+        ]
+    }
+}

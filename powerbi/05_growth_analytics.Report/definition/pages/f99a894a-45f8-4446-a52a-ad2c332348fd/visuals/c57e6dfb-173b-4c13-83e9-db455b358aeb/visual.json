@@ -1,0 +1,25 @@
+{
+    "$schema": "https://developer.microsoft.com/en-us/json-schemas/fabric/item/report/visual/1.0.0/schema.json",
+    "name": "c57e6dfb-173b-4c13-83e9-db455b358aeb",
+    "visualType": "waterfallChart",
+    "query": {
+        "projections": {
+            "Values": []
+        }
+    },
+    "objects": {
+        "general": [
+            {
+                "properties": {
+                    "title": {
+                        "expr": {
+                            "Literal": {
+                                "Value": "'YoY Revenue Growth'"
+                            }
+                        }
+                    }
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,25 @@
+{
+    "$schema": "https://developer.microsoft.com/en-us/json-schemas/fabric/item/report/visual/1.0.0/schema.json",
+    "name": "298fa578-ec3c-442f-bfe5-707f5dbb703c",
+    "visualType": "columnChart",
+    "query": {
+        "projections": {
+            "Values": []
+        }
+    },
+    "objects": {
+        "general": [
+            {
+                "properties": {
+                    "title": {
+                        "expr": {
+                            "Literal": {
+                                "Value": "'Score Distribution'"
+                            }
+                        }
+                    }
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,20 @@
+{
+    "$schema": "https://developer.microsoft.com/en-us/json-schemas/fabric/item/report/visual/1.0.0/schema.json",
+    "name": "4afa11f1-3377-48f2-9729-ee1be7e36bdb",
+    "visualType": "gauge",
+    "objects": {
+        "general": [
+            {
+                "properties": {
+                    "title": {
+                        "expr": {
+                            "Literal": {
+                                "Value": "'Health Score'"
+                            }
+                        }
+                    }
+                }
+            }
+        ]
+    }
+}

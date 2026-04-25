@@ -1,0 +1,20 @@
+{
+    "$schema": "https://developer.microsoft.com/en-us/json-schemas/fabric/item/report/visual/1.0.0/schema.json",
+    "name": "8818b582-ef69-48df-b2e0-aa4a14c14b72",
+    "visualType": "card",
+    "objects": {
+        "general": [
+            {
+                "properties": {
+                    "title": {
+                        "expr": {
+                            "Literal": {
+                                "Value": "'Total Companies'"
+                            }
+                        }
+                    }
+                }
+            }
+        ]
+    }
+}

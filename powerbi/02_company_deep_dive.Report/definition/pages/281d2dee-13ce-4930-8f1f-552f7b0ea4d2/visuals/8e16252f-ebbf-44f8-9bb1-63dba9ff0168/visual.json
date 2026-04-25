@@ -1,0 +1,5 @@
+{
+    "$schema": "https://developer.microsoft.com/en-us/json-schemas/fabric/item/report/visual/1.0.0/schema.json",
+    "name": "8e16252f-ebbf-44f8-9bb1-63dba9ff0168",
+    "visualType": "gauge"
+}

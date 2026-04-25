@@ -1,0 +1,235 @@
+{
+    "name": "Nifty100Model",
+    "compatibilityLevel": 1550,
+    "model": {
+        "culture": "en-US",
+        "dataSources": [
+            {
+                "type": "structured",
+                "name": "PostgreSQL",
+                "connectionDetails": {
+                    "protocol": "postgresql",
+                    "address": {
+                        "server": "localhost:5432",
+                        "database": "bluestock_dw"
+                    }
+                },
+                "credential": {
+                    "AuthenticationKind": "UsernamePassword",
+                    "kind": "UsernamePassword",
+                    "path": "localhost:5432;bluestock_dw",
+                    "Username": "postgres",
+                    "Password": "{PASSWORD}"
+                }
+            }
+        ],
+        "tables": [
+            {
+                "name": "_Measures",
+                "columns": [
+                    {
+                        "name": "Column",
+                        "dataType": "string",
+                        "isHidden": true
+                    }
+                ],
+                "partitions": [
+                    {
+                        "name": "Partition",
+                        "source": {
+                            "type": "m",
+                            "expression": "let Source = #table({\"Column\"}, {}) in Source"
+                        }
+                    }
+                ],
+                "measures": [
+                    {
+                        "name": "Total Companies",
+                        "expression": "COUNT(dim_company[symbol])"
+                    }
+                ]
+            },
+            {
+                "name": "dim_company",
+                "columns": [
+                    {
+                        "name": "symbol",
+                        "dataType": "string"
+                    },
+                    {
+                        "name": "company_name",
+                        "dataType": "string"
+                    },
+                    {
+                        "name": "sector",
+                        "dataType": "string"
+                    }
+                ],
+                "partitions": [
+                    {
+                        "name": "Partition_dim_company",
+                        "source": {
+                            "type": "m",
+                            "expression": "let Source = PostgreSQL.Database(\"localhost:5432\", \"bluestock_dw\"), db_table = Source{[Schema=\"public\",Item=\"dim_company\"]}[Data] in db_table"
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "dim_sector",
+                "columns": [
+                    {
+                        "name": "sector_name",
+                        "dataType": "string"
+                    }
+                ],
+                "partitions": [
+                    {
+                        "name": "Partition_dim_sector",
+                        "source": {
+                            "type": "m",
+                            "expression": "let Source = PostgreSQL.Database(\"localhost:5432\", \"bluestock_dw\"), db_table = Source{[Schema=\"public\",Item=\"dim_sector\"]}[Data] in db_table"
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "dim_year",
+                "columns": [
+                    {
+                        "name": "year_id",
+                        "dataType": "int64"
+                    }
+                ],
+                "partitions": [
+                    {
+                        "name": "Partition_dim_year",
+                        "source": {
+                            "type": "m",
+                            "expression": "let Source = PostgreSQL.Database(\"localhost:5432\", \"bluestock_dw\"), db_table = Source{[Schema=\"public\",Item=\"dim_year\"]}[Data] in db_table"
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "dim_health_label",
+                "columns": [
+                    {
+                        "name": "label_name",
+                        "dataType": "string"
+                    }
+                ],
+                "partitions": [
+                    {
+                        "name": "Partition_dim_health_label",
+                        "source": {
+                            "type": "m",
+                            "expression": "let Source = PostgreSQL.Database(\"localhost:5432\", \"bluestock_dw\"), db_table = Source{[Schema=\"public\",Item=\"dim_health_label\"]}[Data] in db_table"
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "fact_profit_loss",
+                "columns": [
+                    {
+                        "name": "symbol",
+                        "dataType": "string"
+                    },
+                    {
+                        "name": "year_id",
+                        "dataType": "int64"
+                    },
+                    {
+                        "name": "roe_pct",
+                        "dataType": "double"
+                    }
+                ],
+                "partitions": [
+                    {
+                        "name": "Partition_fact_profit_loss",
+                        "source": {
+                            "type": "m",
+                            "expression": "let Source = PostgreSQL.Database(\"localhost:5432\", \"bluestock_dw\"), db_table = Source{[Schema=\"public\",Item=\"fact_profit_loss\"]}[Data] in db_table"
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "fact_balance_sheet",
+                "columns": [
+                    {
+                        "name": "symbol",
+                        "dataType": "string"
+                    },
+                    {
+                        "name": "year_id",
+                        "dataType": "int64"
+                    },
+                    {
+                        "name": "debt_to_equity",
+                        "dataType": "double"
+                    }
+                ],
+                "partitions": [
+                    {
+                        "name": "Partition_fact_balance_sheet",
+                        "source": {
+                            "type": "m",
+                            "expression": "let Source = PostgreSQL.Database(\"localhost:5432\", \"bluestock_dw\"), db_table = Source{[Schema=\"public\",Item=\"fact_balance_sheet\"]}[Data] in db_table"
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "fact_ml_scores",
+                "columns": [
+                    {
+                        "name": "symbol",
+                        "dataType": "string"
+                    },
+                    {
+                        "name": "score",
+                        "dataType": "int64"
+                    },
+                    {
+                        "name": "overall_score",
+                        "dataType": "int64"
+                    }
+                ],
+                "partitions": [
+                    {
+                        "name": "Partition_fact_ml_scores",
+                        "source": {
+                            "type": "m",
+                            "expression": "let Source = PostgreSQL.Database(\"localhost:5432\", \"bluestock_dw\"), db_table = Source{[Schema=\"public\",Item=\"fact_ml_scores\"]}[Data] in db_table"
+                        }
+                    }
+                ]
+            }
+        ],
+        "relationships": [
+            {
+                "name": "rel_pl_co",
+                "fromTable": "fact_profit_loss",
+                "fromColumn": "symbol",
+                "toTable": "dim_company",
+                "toColumn": "symbol"
+            },
+            {
+                "name": "rel_bs_co",
+                "fromTable": "fact_balance_sheet",
+                "fromColumn": "symbol",
+                "toTable": "dim_company",
+                "toColumn": "symbol"
+            },
+            {
+                "name": "rel_ml_co",
+                "fromTable": "fact_ml_scores",
+                "fromColumn": "symbol",
+                "toTable": "dim_company",
+                "toColumn": "symbol"
+            }
+        ]
+    }
+}

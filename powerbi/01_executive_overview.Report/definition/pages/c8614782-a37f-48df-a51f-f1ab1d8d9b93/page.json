@@ -1,0 +1,6 @@
+{
+    "$schema": "https://developer.microsoft.com/en-us/json-schemas/fabric/item/report/page/1.0.0/schema.json",
+    "name": "c8614782-a37f-48df-a51f-f1ab1d8d9b93",
+    "displayName": "Market Snapshot",
+    "displayOption": 1
+}

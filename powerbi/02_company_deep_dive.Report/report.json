@@ -1,0 +1,4 @@
+{
+    "config": "{\"version\": \"5.55\", \"themeState\": {\"staticTheme\": {\"name\": \"Stellar\"}}}",
+    "layout": "{\"sections\": [{\"name\": \"ReportSection\", \"displayName\": \"Overview\"}]}"
+}

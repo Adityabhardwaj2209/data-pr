@@ -1,0 +1,25 @@
+{
+    "$schema": "https://developer.microsoft.com/en-us/json-schemas/fabric/item/report/visual/1.0.0/schema.json",
+    "name": "335edcc8-f4b1-4702-ab07-65ca035a86b4",
+    "visualType": "matrix",
+    "query": {
+        "projections": {
+            "Values": []
+        }
+    },
+    "objects": {
+        "general": [
+            {
+                "properties": {
+                    "title": {
+                        "expr": {
+                            "Literal": {
+                                "Value": "'D/E Heat Map'"
+                            }
+                        }
+                    }
+                }
+            }
+        ]
+    }
+}

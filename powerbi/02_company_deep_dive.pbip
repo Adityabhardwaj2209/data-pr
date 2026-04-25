@@ -1,0 +1,10 @@
+{
+    "version": "1.0",
+    "artifacts": [
+        {
+            "report": {
+                "path": "02_company_deep_dive.Report"
+            }
+        }
+    ]
+}

@@ -1,0 +1,25 @@
+{
+    "$schema": "https://developer.microsoft.com/en-us/json-schemas/fabric/item/report/visual/1.0.0/schema.json",
+    "name": "a8a6bad4-876f-43b5-ae6b-2bc539e551ba",
+    "visualType": "barChart",
+    "query": {
+        "projections": {
+            "Values": []
+        }
+    },
+    "objects": {
+        "general": [
+            {
+                "properties": {
+                    "title": {
+                        "expr": {
+                            "Literal": {
+                                "Value": "'Sector Revenue Trend'"
+                            }
+                        }
+                    }
+                }
+            }
+        ]
+    }
+}

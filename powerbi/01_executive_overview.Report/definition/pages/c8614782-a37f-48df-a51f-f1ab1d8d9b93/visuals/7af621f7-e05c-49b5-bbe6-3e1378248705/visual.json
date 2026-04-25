@@ -1,0 +1,29 @@
+{
+    "$schema": "https://developer.microsoft.com/en-us/json-schemas/fabric/item/report/visual/1.0.0/schema.json",
+    "name": "7af621f7-e05c-49b5-bbe6-3e1378248705",
+    "visualType": "card",
+    "query": {
+        "projections": {
+            "Values": [
+                {
+                    "queryRef": "_Measures.Weak/Poor Health Count"
+                }
+            ]
+        }
+    },
+    "objects": {
+        "general": [
+            {
+                "properties": {
+                    "title": {
+                        "expr": {
+                            "Literal": {
+                                "Value": "'Weak/Poor Health'"
+                            }
+                        }
+                    }
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,29 @@
+{
+    "$schema": "https://developer.microsoft.com/en-us/json-schemas/fabric/item/report/visual/1.0.0/schema.json",
+    "name": "6001e773-c017-47c9-bfe5-4a12187d2a11",
+    "visualType": "card",
+    "query": {
+        "projections": {
+            "Values": [
+                {
+                    "queryRef": "_Measures.Avg ROE (All)"
+                }
+            ]
+        }
+    },
+    "objects": {
+        "general": [
+            {
+                "properties": {
+                    "title": {
+                        "expr": {
+                            "Literal": {
+                                "Value": "'Avg ROE (All)'"
+                            }
+                        }
+                    }
+                }
+            }
+        ]
+    }
+}

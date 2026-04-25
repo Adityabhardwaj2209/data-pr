@@ -1,0 +1,6 @@
+{
+    "$schema": "https://developer.microsoft.com/en-us/json-schemas/fabric/item/report/page/1.0.0/schema.json",
+    "name": "c0c1421d-fdae-47bf-b89b-61eba4ba062b",
+    "displayName": "Sector vs Sector",
+    "displayOption": 1
+}
